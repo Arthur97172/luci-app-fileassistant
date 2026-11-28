@@ -1,112 +1,184 @@
-#!/bin/sh
-# luci-app-fileassistant - chunk upload receiver
-#
-# Receives one raw binary chunk per request and appends it to the session
-# file created by the LuCI backend (admin/system/fileassistant/api/upload_start).
-# The LuCI session stores a random token; the browser must present it, which
-# keeps this endpoint unusable to anyone who has not first created a session
-# through the authenticated, CSRF-protected API.
-#
-# Query: id=<session> token=<session token> offset=<expected current size>
-# Body:  raw bytes of the chunk
-#
-# Responses are always JSON: {"ok":true,"size":N} or {"error":"..."} .
+#!/usr/bin/env ucode
+// luci-app-fileassistant - chunk upload receiver
+//
+// Receives one raw binary chunk per request and appends it to the session
+// file created by the LuCI backend (admin/system/fileassistant/api/upload_start).
+// The LuCI session stores a random token; the browser must present it, which
+// keeps this endpoint unusable to anyone who has not first created a session
+// through the authenticated, CSRF-protected API.
+//
+// Query: id=<session> token=<session token> offset=<expected current size>
+// Body:  raw bytes of the chunk
+//
+// Responses are always JSON: {"ok":true,"size":N} or {"error":"..."} .
 
-STATE_ROOT="/tmp/fileassistant"
-SESS_ROOT="$STATE_ROOT/sess"
+import * as fs from 'fs';
 
-umask 077
+const SESS_ROOT = '/tmp/fileassistant/sess';
+const MAX_CHUNK = 8388608;
 
-header() {
-	printf 'Status: %s\r\n' "$1"
-	printf 'Content-Type: application/json\r\n'
-	printf 'Cache-Control: no-store\r\n'
-	printf 'X-Content-Type-Options: nosniff\r\n'
-	printf '\r\n'
+function urldecode(s) {
+	let out = [];
+
+	for (let i = 0; i < length(s); i++) {
+		let c = substr(s, i, 1);
+
+		if (c == '+') {
+			push(out, ' ');
+		}
+		else if (c == '%' && i + 2 < length(s)) {
+			let h = substr(s, i + 1, 2);
+
+			if (match(h, /^[A-Fa-f0-9][A-Fa-f0-9]$/)) {
+				push(out, chr(int(h, 16)));
+				i += 2;
+			}
+			else {
+				push(out, c);
+			}
+		}
+		else {
+			push(out, c);
+		}
+	}
+
+	return join('', out);
 }
 
-json_escape() {
-	printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'
+function query_value(name) {
+	let qs = getenv('QUERY_STRING') ?? '';
+
+	for (let pair in split(qs, '&')) {
+		let eq = index(pair, '=');
+		let k = (eq < 0) ? pair : substr(pair, 0, eq);
+
+		if (urldecode(k) == name)
+			return (eq < 0) ? '' : urldecode(substr(pair, eq + 1));
+	}
+
+	return '';
 }
 
-fail() {
-	header "${2:-400 Bad Request}"
-	printf '{"error":"%s","size":%s}\n' "$(json_escape "$1")" "${3:-0}"
-	exit 0
+function respond(status, obj) {
+	let body = sprintf('%J', obj) + '\n';
+
+	fs.stdout.write('Status: ' + status + '\r\n'
+		+ 'Content-Type: application/json\r\n'
+		+ 'Cache-Control: no-store\r\n'
+		+ 'X-Content-Type-Options: nosniff\r\n'
+		+ 'Content-Length: ' + length(body) + '\r\n'
+		+ '\r\n'
+		+ body);
+
+	exit(0);
 }
 
-query_value() {
-	local key="$1" pair name value oldifs
-	oldifs="$IFS"
-	IFS='&'
-	for pair in $QUERY_STRING; do
-		name="${pair%%=*}"
-		value="${pair#*=}"
-		if [ "$name" = "$key" ]; then
-			IFS="$oldifs"
-			printf '%s' "$value"
-			return 0
-		fi
-	done
-	IFS="$oldifs"
-	return 1
+function fail(msg, status, size) {
+	respond(status, { error: msg, size: size ?? 0 });
 }
 
-file_size() {
-	wc -c < "$1" 2>/dev/null | tr -d ' '
+function file_size(p) {
+	let st = fs.stat(p);
+
+	return st ? (st.size || 0) : 0;
 }
 
-[ "$REQUEST_METHOD" = "POST" ] || fail "POST required" "405 Method Not Allowed"
+if (getenv('REQUEST_METHOD') != 'POST')
+	fail('POST required', '405 Method Not Allowed');
 
-id="$(query_value id)"
-token="$(query_value token)"
-offset="$(query_value offset)"
+let id = query_value('id');
+let token = query_value('token');
+let offset = query_value('offset');
 
-case "$id" in
-	""|*[!A-Za-z0-9_-]*) fail "Invalid session" "400 Bad Request" ;;
-esac
-case "$token" in
-	""|*[!A-Za-z0-9]*) fail "Invalid token" "403 Forbidden" ;;
-esac
-case "$offset" in
-	""|*[!0-9]*) offset=0 ;;
-esac
+if (id == '' || !match(id, /^[A-Za-z0-9_-]+$/))
+	fail('Invalid session', '400 Bad Request');
 
-dir="$SESS_ROOT/$id"
-[ -d "$dir" ] || fail "Unknown session" "404 Not Found"
-saved="$(cat "$dir/token" 2>/dev/null)"
-[ -n "$saved" ] && [ "$token" = "$saved" ] || fail "Invalid token" "403 Forbidden"
+if (token == '' || !match(token, /^[A-Za-z0-9]+$/))
+	fail('Invalid token', '403 Forbidden');
 
-declared="$(cat "$dir/size" 2>/dev/null)"
-case "$declared" in
-	""|*[!0-9]*) declared=0 ;;
-esac
+if (!match(offset, /^[0-9]+$/))
+	offset = '0';
 
-data="$dir/data"
-[ -e "$data" ] || : > "$data"
-current="$(file_size "$data")"
-[ -n "$current" ] || current=0
+let dir = SESS_ROOT + '/' + id;
 
-[ "$offset" = "$current" ] || fail "Offset mismatch" "409 Conflict" "$current"
+if (!fs.access(dir))
+	fail('Unknown session', '404 Not Found');
 
-length="${CONTENT_LENGTH:-0}"
-case "$length" in
-	""|*[!0-9]*) fail "Missing chunk" "411 Length Required" ;;
-esac
-[ "$length" -gt 0 ] 2>/dev/null || fail "Empty chunk"
+let saved = fs.readfile(dir + '/token') ?? '';
+saved = replace(saved, /\s+$/g, '');
 
-total=$((current + length))
-if [ "$declared" -gt 0 ] 2>/dev/null && [ "$total" -gt "$declared" ] 2>/dev/null; then
-	fail "Upload exceeds declared size" "413 Payload Too Large" "$current"
-fi
+if (saved == '' || saved != token)
+	fail('Invalid token', '403 Forbidden');
 
-if ! cat >> "$data" 2>/dev/null; then
-	fail "Unable to store chunk (disk full?)" "500 Internal Server Error" "$current"
-fi
+let declared_raw = fs.readfile(dir + '/size') ?? '';
 
-new_size="$(file_size "$data")"
-[ -n "$new_size" ] || new_size="$total"
+if (!match(declared_raw, /^[0-9]+/))
+	declared_raw = '0';
 
-header "200 OK"
-printf '{"ok":true,"size":%s}\n' "$new_size"
-exit 0
+let declared = int(declared_raw);
+
+let data = dir + '/data';
+let current = file_size(data);
+
+if (offset != sprintf('%d', current))
+	fail('Offset mismatch', '409 Conflict', current);
+
+let length_raw = getenv('CONTENT_LENGTH') ?? '';
+
+if (!match(length_raw, /^[0-9]+$/))
+	fail('Missing chunk', '411 Length Required');
+
+let clen = int(length_raw);
+
+if (clen <= 0)
+	fail('Empty chunk', '400 Bad Request');
+
+if (clen > MAX_CHUNK)
+	fail('Upload exceeds declared size', '413 Payload Too Large', current);
+
+if (declared > 0 && current + clen > declared)
+	fail('Upload exceeds declared size', '413 Payload Too Large', current);
+
+if (!fs.access(data)) {
+	let f = fs.open(data, 'w');
+
+	if (f)
+		f.close();
+
+	system('chmod 600 ' + "'" + data + "'");
+}
+
+let out = fs.open(data, 'a');
+let stored = false;
+
+if (out) {
+	stored = true;
+
+	let remaining = clen;
+
+	try {
+		while (remaining > 0) {
+			let chunk = fs.stdin.read(min(65536, remaining));
+
+			if (chunk == null || chunk == '')
+				break;
+
+			if (out.write(chunk) == null) {
+				stored = false;
+				break;
+			}
+
+			remaining -= length(chunk);
+		}
+	}
+	catch (e) {
+		stored = false;
+	}
+
+	out.close();
+}
+
+if (!stored)
+	fail('Unable to store chunk (disk full?)', '500 Internal Server Error', current);
+
+respond('200 OK', { ok: true, size: file_size(data) });

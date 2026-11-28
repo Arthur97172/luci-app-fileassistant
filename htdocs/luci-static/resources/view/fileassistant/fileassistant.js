@@ -4,10 +4,11 @@
 /*
  * LuCI File Assistant - files and package installer in one page.
  *
- * Everything runs from this single view: the backend lives in
- * luci.controller.fileassistant (Lua) and the chunk upload receiver in
- * /cgi-bin/fileassistant-upload. No inline HTML is ever injected with
- * unescaped user data; all dynamic markup goes through esc().
+ * Everything runs from this single view: the backend is the ucode module
+ * fileassistant.api (dispatched through admin/system/fileassistant/api/*)
+ * and the chunk upload receiver is /cgi-bin/fileassistant-upload, also
+ * written in ucode. No inline HTML is ever injected with unescaped user
+ * data; all dynamic markup goes through esc().
  */
 
 function FileAssistantApp() {
@@ -315,7 +316,7 @@ FileAssistantApp.prototype.build = function() {
 
 	var css = document.createElement('link');
 	css.rel = 'stylesheet';
-	css.href = L.resource('view/fileassistant/fileassistant.css') + '?v=1.0.1-r1';
+	css.href = L.resource('view/fileassistant/fileassistant.css') + '?v=2.0.0-r1';
 	document.head.appendChild(css);
 
 	root.innerHTML = ''
@@ -1277,8 +1278,8 @@ FileAssistantApp.prototype.confirm = function(opt) {
 			resolve(v);
 		};
 		self.dialog(opt.title, '<p class="fm-dialog-text">' + esc(opt.message) + '</p>', [
-			{ label: opt.cancel || _('Cancel'), run: function(d) { d.close(); finish(false); } },
-			{ label: opt.ok || _('OK'), primary: !opt.danger, danger: !!opt.danger, run: function(d) { d.close(); finish(true); } }
+			{ label: opt.cancel || _('Cancel'), run: function(d) { finish(false); d.close(); } },
+			{ label: opt.ok || _('OK'), primary: !opt.danger, danger: !!opt.danger, run: function(d) { finish(true); d.close(); } }
 		], function() { finish(false); });
 	});
 };
@@ -1291,11 +1292,11 @@ FileAssistantApp.prototype.prompt = function(opt) {
 		var body = '<label class="fm-label">' + esc(opt.label || '') + '</label>'
 			+ '<input type="text" class="fm-input" value="' + esc(opt.value || '') + '" placeholder="' + esc(opt.placeholder || '') + '">';
 		var o = self.dialog(opt.title, body, [
-			{ label: _('Cancel'), run: function(d) { d.close(); finish(null); } },
+			{ label: _('Cancel'), run: function(d) { finish(null); d.close(); } },
 			{ label: opt.ok || _('OK'), primary: true, run: function(d) {
 				var v = d.dialog.querySelector('.fm-input').value.trim();
-				d.close();
 				finish(v || null);
+				d.close();
 			} }
 		], function() { finish(null); });
 		var inp = o.dialog.querySelector('.fm-input');
@@ -1303,8 +1304,8 @@ FileAssistantApp.prototype.prompt = function(opt) {
 			if (ev.key === 'Enter') {
 				ev.preventDefault();
 				var v = inp.value.trim();
-				o.close();
 				finish(v || null);
+				o.close();
 			}
 		});
 	});
@@ -1593,7 +1594,7 @@ FileAssistantApp.prototype.uploadFile = function(file, kind) {
 		task.id = j.id;
 		task.token = j.token;
 		return self.ensureCgi().then(function(cgi) {
-			task.mode = cgi ? 'cgi' : 'lua';
+			task.mode = cgi ? 'cgi' : 'http';
 			task.chunkSize = cgi ? (j.cgi_chunk || 4194304) : (j.lua_chunk || 57344);
 			task.state = 'uploading';
 			self.renderActivity();

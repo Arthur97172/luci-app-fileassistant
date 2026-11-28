@@ -9,5 +9,15 @@
 		"depends": {
 			"acl": [ "luci-app-fileassistant" ]
 		}
+	},
+	"admin/system/fileassistant/api/*": {
+		"action": {
+			"type": "function",
+			"module": "fileassistant.api",
+			"function": "api"
+		},
+		"depends": {
+			"acl": [ "luci-app-fileassistant" ]
+		}
 	}
 }

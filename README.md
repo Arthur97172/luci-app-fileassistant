@@ -2,7 +2,7 @@
 
 简体中文 | [English](README.en.md)
 
-一个面向 OpenWrt / LuCI 的文件助手：既能浏览、编辑、上传、下载和管理路由器上的文件，也内置了软件包安装器。前端使用 LuCI JavaScript 编写，后端使用 Lua 控制器，无需 Python，也不依赖外部服务。
+一个面向 OpenWrt / LuCI 的文件助手：既能浏览、编辑、上传、下载和管理路由器上的文件，也内置了软件包安装器。前端使用 LuCI JavaScript 编写，后端是运行在 LuCI ucode 运行时上的 ucode 模块，无需 Python，也不依赖外部服务。
 
 插件入口位于 **系统 → 文件助手**（`admin/system/fileassistant`），页面分为「文件」和「安装」两个标签页。
 
@@ -118,8 +118,8 @@ make package/luci-app-fileassistant/compile V=s
 ## 工作原理
 
 - 前端是 `htdocs/luci-static/resources/view/fileassistant/fileassistant.js` 与同目录的 CSS，使用 `view.extend`、`ui`、`L.env.token` 等标准 LuCI JavaScript 接口。
-- 后端是 `root/usr/lib/lua/luci/controller/fileassistant.lua`，通过 `luci-lua-runtime` 在 ucode 版 LuCI（24.10 与 25.12）中运行，注册 `admin/system/fileassistant/api/*` 接口。
-- ucode 的 HTTP 层把请求体限制在 100 KiB，因此大文件上传使用独立的 CGI `/cgi-bin/fileassistant-upload` 逐块追加；CGI 不可用时自动回退到 56 KiB 的 LuCI 分块接口。
+- 后端是 `root/usr/share/ucode/fileassistant/api.uc`（ucode 模块 `fileassistant.api`），由 menu.d 中的函数动作注册为 `admin/system/fileassistant/api/*` 接口，直接运行在 LuCI 自带的 ucode 运行时上（24.10 与 25.12），不依赖 `luci-lua-runtime`。
+- ucode 的 HTTP 层把请求体限制在 100 KiB，因此大文件上传使用独立的 CGI `/cgi-bin/fileassistant-upload`（同样由 ucode 编写）逐块追加；CGI 不可用时自动回退到 56 KiB 的 LuCI 分块接口。
 - 压缩、解压、删除到回收站等耗时操作在后台任务中进行，前端轮询进度；安装日志同样按偏移量增量读取。
 - 只依赖 BusyBox 工具（`tar`、`gzip`、`mv`、`rm`、`wc` 等），不需要 Python。
 
@@ -132,7 +132,7 @@ luci-app-fileassistant/
 │   ├── fileassistant.js          # LuCI JavaScript 视图
 │   └── fileassistant.css         # 主题变量驱动的样式
 ├── root/
-│   ├── usr/lib/lua/luci/controller/fileassistant.lua   # API 控制器
+│   ├── usr/share/ucode/fileassistant/api.uc            # API 模块（ucode）
 │   ├── usr/share/luci/menu.d/luci-app-fileassistant.json
 │   ├── usr/share/rpcd/acl.d/luci-app-fileassistant.json
 │   └── www/cgi-bin/fileassistant-upload                # 大文件分块接收器
@@ -146,7 +146,7 @@ luci-app-fileassistant/
 
 ## 依赖
 
-- 运行时：`luci-base`、`luci-lua-runtime`。
+- 运行时：`luci-base`、`ucode`、`ucode-mod-fs`（LuCI 本身即使用 ucode，24.10 与 25.12 均自带）。
 - 已内置：BusyBox 的 `tar`、`gzip`、`mv`、`rm` 等基础命令。
 - 可选：`curl` 或 `wget`（从 URL 下载安装包）、`smartctl`（硬盘 SMART 信息）、`hdparm`（硬盘休眠状态）、`mmc-utils`（eMMC 寿命）。缺少时对应信息会显示为未知，不影响其他功能。
 

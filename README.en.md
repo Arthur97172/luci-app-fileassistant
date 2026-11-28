@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | English
 
-A file assistant for OpenWrt / LuCI: browse, edit, upload, download and manage files on the router, and install packages from the same page. It has a LuCI JavaScript frontend and a Lua backend. No Python and no external services are required.
+A file assistant for OpenWrt / LuCI: browse, edit, upload, download and manage files on the router, and install packages from the same page. It has a LuCI JavaScript frontend and a ucode backend that runs on LuCI's own ucode runtime. No Python and no external services are required.
 
 The page lives under **System → File Assistant** (`admin/system/fileassistant`) and has two tabs: **Files** and **Install**.
 
@@ -118,8 +118,8 @@ The rule is derived from `DISTRIB_RELEASE` in `/etc/openwrt_release` and applied
 ## How it works
 
 - The frontend is `htdocs/luci-static/resources/view/fileassistant/fileassistant.js` plus the CSS beside it, built on `view.extend`, `ui`, `L.env.token` and the standard LuCI JavaScript APIs.
-- The backend is `root/usr/lib/lua/luci/controller/fileassistant.lua`, running through `luci-lua-runtime` on the ucode LuCI used by 24.10 and 25.12. It exposes `admin/system/fileassistant/api/*`.
-- ucode caps request bodies at 100 KiB, so large uploads use a dedicated CGI, `/cgi-bin/fileassistant-upload`, which appends chunks to the session file. If the CGI is unreachable, the frontend falls back to 56 KiB chunks through LuCI itself.
+- The backend is `root/usr/share/ucode/fileassistant/api.uc` (the ucode module `fileassistant.api`), registered as `admin/system/fileassistant/api/*` through a function action in menu.d. It runs directly on the ucode runtime shipped with LuCI (24.10 and 25.12) and does not need `luci-lua-runtime`.
+- LuCI's HTTP layer caps request bodies at 100 KiB, so large uploads use a dedicated CGI, `/cgi-bin/fileassistant-upload` (also written in ucode), which appends chunks to the session file. If the CGI is unreachable, the frontend falls back to 56 KiB chunks through LuCI itself.
 - Compress, extract and delete-to-recycle-bin run as background tasks with progress polling. The installer log is read incrementally by offset.
 - Only BusyBox tools (`tar`, `gzip`, `mv`, `rm`, `wc`, …) are needed; Python is not used.
 
@@ -132,7 +132,7 @@ luci-app-fileassistant/
 │   ├── fileassistant.js          # LuCI JavaScript view
 │   └── fileassistant.css         # theme-variable driven styles
 ├── root/
-│   ├── usr/lib/lua/luci/controller/fileassistant.lua   # API controller
+│   ├── usr/share/ucode/fileassistant/api.uc            # API module (ucode)
 │   ├── usr/share/luci/menu.d/luci-app-fileassistant.json
 │   ├── usr/share/rpcd/acl.d/luci-app-fileassistant.json
 │   └── www/cgi-bin/fileassistant-upload                # large-upload receiver
@@ -146,7 +146,7 @@ luci-app-fileassistant/
 
 ## Requirements
 
-- Runtime: `luci-base` and `luci-lua-runtime`.
+- Runtime: `luci-base`, `ucode` and `ucode-mod-fs` (LuCI itself is ucode-based; both 24.10 and 25.12 ship them).
 - Bundled by OpenWrt: BusyBox `tar`, `gzip`, `mv`, `rm` and friends.
 - Optional: `curl` or `wget` (URL installs), `smartctl` (disk SMART data), `hdparm` (disk power state), `mmc-utils` (eMMC wear). Missing tools only hide the related information; everything else keeps working.
 
