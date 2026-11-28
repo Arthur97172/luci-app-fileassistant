@@ -315,7 +315,7 @@ FileAssistantApp.prototype.build = function() {
 
 	var css = document.createElement('link');
 	css.rel = 'stylesheet';
-	css.href = L.resource('view/fileassistant/fileassistant.css') + '?v=1.0.0-r3';
+	css.href = L.resource('view/fileassistant/fileassistant.css') + '?v=1.0.0-r4';
 	document.head.appendChild(css);
 
 	root.innerHTML = ''
@@ -337,8 +337,8 @@ FileAssistantApp.prototype.build = function() {
 		+     '<div class="fm-head-actions">'
 		+       '<button type="button" class="fm-iconbtn" data-act="trash" title="' + _('Recycle bin') + '" aria-label="' + _('Recycle bin') + '">' + icon('trash') + '</button>'
 		+       '<button type="button" class="fm-iconbtn" data-act="disk" title="' + _('Storage') + '" aria-label="' + _('Storage') + '">' + icon('disk') + '</button>'
-		+       '<button type="button" class="fm-iconbtn" data-act="about" title="' + _('About') + '" aria-label="' + _('About') + '">' + icon('info') + '</button>'
 		+       '<button type="button" class="fm-iconbtn" data-act="settings" title="' + _('Settings') + '" aria-label="' + _('Settings') + '">' + icon('settings') + '</button>'
+		+       '<button type="button" class="fm-iconbtn" data-act="about" title="' + _('About') + '" aria-label="' + _('About') + '">' + icon('info') + '</button>'
 		+     '</div>'
 		+   '</header>'
 		+   '<main class="fm-main">'

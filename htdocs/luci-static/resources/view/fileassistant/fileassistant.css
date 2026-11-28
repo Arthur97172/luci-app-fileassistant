@@ -77,24 +77,23 @@
 	display: none !important;
 }
 
-.fm-app button {
+/*
+ * Neutralize theme button styles without outranking this view's components.
+ * :where(button) keeps the specificity of .fm-app alone, so .fm-btn, .fm-tab
+ * and .fm-iconbtn (declared later at equal specificity) still supply their
+ * own padding, border, background and font. A plain `.fm-app button` selector
+ * would win over them and strip those styles.
+ */
+.fm-app :where(button) {
 	font: inherit;
 	color: inherit;
 	background: none;
 	border: 0;
 	padding: 0;
+	height: auto;
 	cursor: pointer;
 	-webkit-appearance: none;
 	appearance: none;
-}
-
-/*
- * Argon forces every bare <button> to 40px. Components that size themselves
- * come later at equal specificity and win; this only restores content-based
- * height for the rest, matching Bootstrap.
- */
-.fm-app :where(button) {
-	height: auto;
 }
 
 .fm-app a {
@@ -104,8 +103,8 @@
 
 .fm-app h2 {
 	margin: 0;
-	font-size: 20px;
-	line-height: 1.25;
+	font-size: 18px;
+	line-height: 1.3;
 	letter-spacing: -.012em;
 	color: var(--fm-strong);
 }
@@ -393,6 +392,7 @@
 	align-items: center;
 	justify-content: center;
 	gap: 7px;
+	flex: none;
 	height: 38px;
 	padding: 0 14px;
 	border-radius: 10px;
