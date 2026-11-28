@@ -123,14 +123,6 @@ make package/luci-app-fileassistant/compile V=s
 - 压缩、解压、删除到回收站等耗时操作在后台任务中进行，前端轮询进度；安装日志同样按偏移量增量读取。
 - 只依赖 BusyBox 工具（`tar`、`gzip`、`mv`、`rm`、`wc` 等），不需要 Python。
 
-### 后端实现选择
-
-后端使用 Lua 控制器，通过 24.10 / 25.12 自带的 `luci-lua-runtime` 运行。它与 LuCI 的会话、CSRF 和 ACL 集成成熟，文件操作直接使用 `nixio.fs`，并且两个目标版本都已确认提供该运行时。
-
-- **rpcd 脚本 / 守护进程**：rpcd 通过 ubus 提供 RPC，不能直接返回 HTTP 流，没有 Range 下载和分块上传能力，下载、预览仍需另建 HTTP 通道；常驻守护进程还会扩大 root 权限的攻击面。因此不适合作为本插件的文件 I/O 后端。
-- **ucode**：是 LuCI 的原生运行时，可以去掉 `luci-lua-runtime` 依赖、降低每次请求的启动开销，也符合 LuCI 的长期方向；代价是重写整个控制器并做完整回归测试。
-- **结论**：本版本保留 Lua 控制器，风险最低且依赖已确认可用。若后续 `luci-lua-runtime` 被移除，或性能测试显示启动开销明显，再整体移植到 ucode，并保持现有 API 契约不变。
-
 ## 文件结构
 
 ```

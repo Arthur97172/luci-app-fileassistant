@@ -123,14 +123,6 @@ The rule is derived from `DISTRIB_RELEASE` in `/etc/openwrt_release` and applied
 - Compress, extract and delete-to-recycle-bin run as background tasks with progress polling. The installer log is read incrementally by offset.
 - Only BusyBox tools (`tar`, `gzip`, `mv`, `rm`, `wc`, …) are needed; Python is not used.
 
-### Backend choice
-
-The backend is a Lua controller running through the `luci-lua-runtime` shipped with 24.10 and 25.12. It integrates with LuCI sessions, CSRF and ACLs, uses `nixio.fs` directly for file operations, and the runtime is confirmed present on both target releases.
-
-- **rpcd scripts / daemon**: rpcd exposes ubus RPC methods, not HTTP streams. It has no Range downloads or chunked uploads, so downloads and previews would need a separate HTTP channel, and a resident root daemon would enlarge the attack surface. It is not a good fit for this plugin's file I/O.
-- **ucode**: the native LuCI runtime. It would remove the `luci-lua-runtime` dependency and lower per-request startup cost, and it matches LuCI's long-term direction; the cost is rewriting the whole controller and re-testing every endpoint.
-- **Decision**: keep the Lua controller for this release (lowest risk, dependency verified). If `luci-lua-runtime` is ever dropped, or profiling shows meaningful startup overhead, port the controller to ucode as a whole while keeping the existing API contract.
-
 ## Files
 
 ```
