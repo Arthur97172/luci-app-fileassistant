@@ -6,32 +6,12 @@ A file assistant for OpenWrt / LuCI: browse, edit, upload, download and manage f
 
 The page lives under **System → File Assistant** (`admin/system/fileassistant`) and has two tabs: **Files** and **Install**.
 
-## Features
+## Screenshots
 
-### Files
-
-- Browse with breadcrumbs, list or grid view, sorting by name / size / time, hidden-file toggle, and configurable tap-to-open behaviour.
-- Search recursively inside the current folder (up to 12 levels and 500 results); symbolic links are not followed.
-- Upload by picking files or dropping them on the page. Transfers are chunked, show progress, can be cancelled, and never overwrite: name clashes get a `_1`, `_2` suffix.
-- Download single files with HTTP Range support, or pack a selection of files from one folder into a `tar.gz` archive.
-- Edit text files in the browser (up to 96 KiB) and preview images, video, audio, PDFs and common text formats.
-- Create folders and files, rename, copy, move, change permissions, create symbolic links, inspect details, compress and extract (tar.gz / tgz / tar.bz2 / tar.xz / txz / tar / zip / gz / rar).
-- Multi-select for batch download, compress, copy, move and delete. On phones, long-press an item for the full action menu.
-- Deleted items go to a recycle bin that supports restoring, permanent deletion and emptying. The root filesystem and `/overlay` use `/tmp/.trash`; other filesystems use a `.trash` directory on the mount point.
-- Storage panel with usage for the current folder, per-disk SMART details, and eMMC wear (estimated life A/B).
-
-### Install
-
-- Accepts `.ipk`, `.apk`, `.sh` and `.run` files.
-- Install from a local file or from a URL that the router downloads itself.
-- Live output log, with a cancel button that terminates the whole process group.
-- Enforces the OpenWrt package format: **25.12+ accepts only apk, 24.10 and earlier accept only ipk**. Unsupported formats are hidden in the UI and rejected by the backend, so calling the API directly does not bypass the rule. `.sh` / `.run` scripts are available on every release.
-
-### Interface
-
-- Follows the LuCI light / dark theme automatically; there is no manual switch.
-- Supports `luci-theme-bootstrap` (the OpenWrt 24.10 / 25.12 default) and `luci-theme-argon` 2.x / 3.x.
-- Mobile-first layout: the header wraps, dialogs become bottom sheets, and the selection bar and toasts respect safe-area insets.
+<p align="center">
+  <img src="screenshot1.png" alt="File list view" width="49%">
+  <img src="screenshot2.png" alt="Install tab" width="49%">
+</p>
 
 ## Installation
 
@@ -74,6 +54,33 @@ make package/luci-app-fileassistant/compile V=s
 ```
 
 The package is written to `bin/packages/<arch>/base/`.
+
+## Features
+
+### Files
+
+- Browse with breadcrumbs, list or grid view, sorting by name / size / time, hidden-file toggle, and configurable tap-to-open behaviour.
+- Search recursively inside the current folder (up to 12 levels and 500 results); symbolic links are not followed.
+- Upload by picking files or dropping them on the page. Transfers are chunked, show progress, can be cancelled, and never overwrite: name clashes get a `_1`, `_2` suffix.
+- Download single files with HTTP Range support, or pack a selection of files from one folder into a `tar.gz` archive.
+- Edit text files in the browser (up to 96 KiB) and preview images, video, audio, PDFs and common text formats.
+- Create folders and files, rename, copy, move, change permissions, create symbolic links, inspect details, compress and extract (tar.gz / tgz / tar.bz2 / tar.xz / txz / tar / zip / gz / rar).
+- Multi-select for batch download, compress, copy, move and delete. On phones, long-press an item for the full action menu.
+- Deleted items go to a recycle bin that supports restoring, permanent deletion and emptying. The root filesystem and `/overlay` use `/tmp/.trash`; other filesystems use a `.trash` directory on the mount point.
+- Storage panel with usage for the current folder, per-disk SMART details, and eMMC wear (estimated life A/B).
+
+### Install
+
+- Accepts `.ipk`, `.apk`, `.sh` and `.run` files.
+- Install from a local file or from a URL that the router downloads itself.
+- Live output log, with a cancel button that terminates the whole process group.
+- Enforces the OpenWrt package format: **25.12+ accepts only apk, 24.10 and earlier accept only ipk**. Unsupported formats are hidden in the UI and rejected by the backend, so calling the API directly does not bypass the rule. `.sh` / `.run` scripts are available on every release.
+
+### Interface
+
+- Follows the LuCI light / dark theme automatically; there is no manual switch.
+- Supports `luci-theme-bootstrap` (the OpenWrt 24.10 / 25.12 default) and `luci-theme-argon` 2.x / 3.x.
+- Mobile-first layout: the header wraps, dialogs become bottom sheets, and the selection bar and toasts respect safe-area insets.
 
 ## Usage
 
