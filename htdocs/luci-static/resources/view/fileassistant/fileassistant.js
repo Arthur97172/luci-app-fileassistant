@@ -315,7 +315,7 @@ FileAssistantApp.prototype.build = function() {
 
 	var css = document.createElement('link');
 	css.rel = 'stylesheet';
-	css.href = L.resource('view/fileassistant/fileassistant.css') + '?v=1.0.0-r4';
+	css.href = L.resource('view/fileassistant/fileassistant.css') + '?v=1.0.1-r1';
 	document.head.appendChild(css);
 
 	root.innerHTML = ''
