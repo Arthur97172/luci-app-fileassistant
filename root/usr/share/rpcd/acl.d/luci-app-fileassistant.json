@@ -1,0 +1,15 @@
+{
+	"luci-app-fileassistant": {
+		"description": "File Assistant - full file system and package installer access",
+		"read": {
+			"file": {
+				"/": [ "read" ]
+			}
+		},
+		"write": {
+			"file": {
+				"/": [ "write", "exec" ]
+			}
+		}
+	}
+}

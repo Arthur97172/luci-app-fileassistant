@@ -1,0 +1,624 @@
+# Translation template for luci-app-fileassistant.
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-fileassistant\n"
+"Report-Msgid-Bugs-To: https://github.com/Arthur97172/luci-app-fileassistant/issues\n"
+"POT-Creation-Date: 2026-11-28 00:00+0800\n"
+"PO-Revision-Date: 2026-11-28 00:00+0800\n"
+"Last-Translator: Arthur97172 <Arthur97172@users.noreply.github.com>\n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Your session expired. Reload the page and try again."
+msgstr ""
+
+msgid "That path is not valid."
+msgstr ""
+
+msgid "That name is not valid."
+msgstr ""
+
+msgid "An item with that name already exists."
+msgstr ""
+
+msgid "The item no longer exists."
+msgstr ""
+
+msgid "The folder does not exist."
+msgstr ""
+
+msgid "That item is not a file."
+msgstr ""
+
+msgid "Reading failed. The file may be unreadable."
+msgstr ""
+
+msgid "Writing failed. Check permissions and free space."
+msgstr ""
+
+msgid "Could not change permissions."
+msgstr ""
+
+msgid "The file is too large for this action."
+msgstr ""
+
+msgid "The file is empty."
+msgstr ""
+
+msgid "Binary files cannot be edited as text."
+msgstr ""
+
+msgid "Upload position was out of sync."
+msgstr ""
+
+msgid "Uploaded size does not match the file size."
+msgstr ""
+
+msgid "Select items from one folder at a time."
+msgstr ""
+
+msgid "An item cannot be copied or moved inside itself."
+msgstr ""
+
+msgid "Another installer is running. Wait for it to finish."
+msgstr ""
+
+msgid "This file type is not supported."
+msgstr ""
+
+msgid "ipk packages are not supported on this OpenWrt release."
+msgstr ""
+
+msgid "apk packages are not supported on this OpenWrt release."
+msgstr ""
+
+msgid "opkg is not available on this system."
+msgstr ""
+
+msgid "apk is not available on this system."
+msgstr ""
+
+msgid "Install curl or wget to fetch from a URL."
+msgstr ""
+
+msgid "Enter a valid http or https URL."
+msgstr ""
+
+msgid "Arguments may only contain plain text characters."
+msgstr ""
+
+msgid "Could not create the archive."
+msgstr ""
+
+msgid "That operation is not available here."
+msgstr ""
+
+msgid "The request contained invalid data."
+msgstr ""
+
+msgid "The router did not respond. Check the connection and try again."
+msgstr ""
+
+msgid "Cancelled."
+msgstr ""
+
+msgid "File Assistant"
+msgstr ""
+
+msgid "Files and installers"
+msgstr ""
+
+msgid "Files"
+msgstr ""
+
+msgid "Install"
+msgstr ""
+
+msgid "Recycle bin"
+msgstr ""
+
+msgid "Storage"
+msgstr ""
+
+msgid "About"
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Up one level"
+msgstr ""
+
+msgid "Refresh"
+msgstr ""
+
+msgid "New"
+msgstr ""
+
+msgid "Upload"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Sort"
+msgstr ""
+
+msgid "View"
+msgstr ""
+
+msgid "Select"
+msgstr ""
+
+msgid "Search in this folder"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "Name"
+msgstr ""
+
+msgid "Size"
+msgstr ""
+
+msgid "Modified"
+msgstr ""
+
+msgid "Drop files to upload"
+msgstr ""
+
+msgid "They will be saved to this folder."
+msgstr ""
+
+msgid "Install a package or script"
+msgstr ""
+
+msgid "Reading system information…"
+msgstr ""
+
+msgid "Drop an installer here"
+msgstr ""
+
+msgid "or choose a file from this device"
+msgstr ""
+
+msgid "Choose file"
+msgstr ""
+
+msgid "Fetch from URL"
+msgstr ""
+
+msgid "Fetch and run"
+msgstr ""
+
+msgid "Arguments"
+msgstr ""
+
+msgid "optional"
+msgstr ""
+
+msgid "Installers run with full root privileges. Only install files you trust."
+msgstr ""
+
+msgid "Output"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Clean"
+msgstr ""
+
+msgid "Storage usage"
+msgstr ""
+
+msgid "used"
+msgstr ""
+
+msgid "free"
+msgstr ""
+
+msgid "total"
+msgstr ""
+
+msgid "No matching files"
+msgstr ""
+
+msgid "Try a shorter name or search in another folder."
+msgstr ""
+
+msgid "This folder is empty"
+msgstr ""
+
+msgid "Upload a file, or create a folder to get started."
+msgstr ""
+
+msgid "Actions"
+msgstr ""
+
+msgid "Showing the first 5000 items only."
+msgstr ""
+
+msgid "item"
+msgstr ""
+
+msgid "items"
+msgstr ""
+
+msgid "Select items"
+msgstr ""
+
+msgid "Select all"
+msgstr ""
+
+msgid "Download"
+msgstr ""
+
+msgid "Compress"
+msgstr ""
+
+msgid "Copy"
+msgstr ""
+
+msgid "Move"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Done"
+msgstr ""
+
+msgid "apk release"
+msgstr ""
+
+msgid "opkg release"
+msgstr ""
+
+msgid "Unknown release"
+msgstr ""
+
+msgid "Unknown version"
+msgstr ""
+
+msgid "Accepted files:"
+msgstr ""
+
+msgid "Results for"
+msgstr ""
+
+msgid "in"
+msgstr ""
+
+msgid "Showing the first 500 results only."
+msgstr ""
+
+msgid "Create"
+msgstr ""
+
+msgid "New folder"
+msgstr ""
+
+msgid "New file"
+msgstr ""
+
+msgid "Folder name"
+msgstr ""
+
+msgid "File name"
+msgstr ""
+
+msgid "Folder created."
+msgstr ""
+
+msgid "File created."
+msgstr ""
+
+msgid "Rename"
+msgstr ""
+
+msgid "New name"
+msgstr ""
+
+msgid "Renamed."
+msgstr ""
+
+msgid "to the recycle bin?"
+msgstr ""
+
+msgid "Deleting"
+msgstr ""
+
+msgid "Too many items for one archive. Select fewer files."
+msgstr ""
+
+msgid "Deleted."
+msgstr ""
+
+msgid "Archive created."
+msgstr ""
+
+msgid "Extracted."
+msgstr ""
+
+msgid "The task failed."
+msgstr ""
+
+msgid "Compressing"
+msgstr ""
+
+msgid "Extracting"
+msgstr ""
+
+msgid "Select up to 200 items at a time."
+msgstr ""
+
+msgid "The selection is too large for one download. Select fewer items."
+msgstr ""
+
+msgid "Choose destination"
+msgstr ""
+
+msgid "Copied."
+msgstr ""
+
+msgid "Moved."
+msgstr ""
+
+msgid "Copy to"
+msgstr ""
+
+msgid "Move to"
+msgstr ""
+
+msgid "Create link"
+msgstr ""
+
+msgid "Link name"
+msgstr ""
+
+msgid "link"
+msgstr ""
+
+msgid "Link created."
+msgstr ""
+
+msgid "Open"
+msgstr ""
+
+msgid "Preview"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "Extract"
+msgstr ""
+
+msgid "Permissions"
+msgstr ""
+
+msgid "Info"
+msgstr ""
+
+msgid "Sort by"
+msgstr ""
+
+msgid "OK"
+msgstr ""
+
+msgid "Path"
+msgstr ""
+
+msgid "Type"
+msgstr ""
+
+msgid "Folder"
+msgstr ""
+
+msgid "File"
+msgstr ""
+
+msgid "Owner"
+msgstr ""
+
+msgid "Octal mode, for example 755"
+msgstr ""
+
+msgid "Apply"
+msgstr ""
+
+msgid "Permissions updated."
+msgstr ""
+
+msgid "File content"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "The file is too large to edit here."
+msgstr ""
+
+msgid "Saved."
+msgstr ""
+
+msgid "PDF document"
+msgstr ""
+
+msgid "Open it in a new tab, or download it here."
+msgstr ""
+
+msgid "Loading…"
+msgstr ""
+
+msgid "No preview available"
+msgstr ""
+
+msgid "This file type cannot be shown in the browser."
+msgstr ""
+
+msgid "Use this folder"
+msgstr ""
+
+msgid "No subfolders"
+msgstr ""
+
+msgid "Installer started."
+msgstr ""
+
+msgid "Uploaded"
+msgstr ""
+
+msgid "Failed"
+msgstr ""
+
+msgid "Cancelled"
+msgstr ""
+
+msgid "Working…"
+msgstr ""
+
+msgid "Activity"
+msgstr ""
+
+msgid "Installing…"
+msgstr ""
+
+msgid "Finished"
+msgstr ""
+
+msgid "Stopped"
+msgstr ""
+
+msgid "Installer stopped."
+msgstr ""
+
+msgid "Restore"
+msgstr ""
+
+msgid "The recycle bin is empty."
+msgstr ""
+
+msgid "Deleted items appear here before they are removed for good."
+msgstr ""
+
+msgid "Empty recycle bin"
+msgstr ""
+
+msgid "Empty the recycle bin? This cannot be undone."
+msgstr ""
+
+msgid "Recycle bin emptied."
+msgstr ""
+
+msgid "Restored."
+msgstr ""
+
+msgid "Delete this item permanently?"
+msgstr ""
+
+msgid "Deleted permanently."
+msgstr ""
+
+msgid "Current folder"
+msgstr ""
+
+msgid "Disks"
+msgstr ""
+
+msgid "Sleeping"
+msgstr ""
+
+msgid "Active"
+msgstr ""
+
+msgid "Unknown"
+msgstr ""
+
+msgid "USB drive"
+msgstr ""
+
+msgid "Hard disk"
+msgstr ""
+
+msgid "No hard disks or USB drives detected."
+msgstr ""
+
+msgid "eMMC health"
+msgstr ""
+
+msgid "Estimated life"
+msgstr ""
+
+msgid "Status"
+msgstr ""
+
+msgid "Model"
+msgstr ""
+
+msgid "Serial"
+msgstr ""
+
+msgid "Firmware"
+msgstr ""
+
+msgid "Capacity"
+msgstr ""
+
+msgid "File system usage"
+msgstr ""
+
+msgid "Power-on hours"
+msgstr ""
+
+msgid "Power cycles"
+msgstr ""
+
+msgid "Temperature"
+msgstr ""
+
+msgid "SMART health"
+msgstr ""
+
+msgid "I/O errors"
+msgstr ""
+
+msgid "Start folder"
+msgstr ""
+
+msgid "Show hidden files"
+msgstr ""
+
+msgid "Open files on a single tap"
+msgstr ""
+
+msgid "Default view"
+msgstr ""
+
+msgid "List"
+msgstr ""
+
+msgid "Grid"
+msgstr ""
+
+msgid "Settings saved."
+msgstr ""
+
+msgid "Version"
+msgstr ""
+
+msgid "OpenWrt release"
+msgstr ""
+
+msgid "Package format"
+msgstr ""
+
+msgid "This page runs as root and can read, change and delete any file on the router. Keep the administrator password safe."
+msgstr ""
+

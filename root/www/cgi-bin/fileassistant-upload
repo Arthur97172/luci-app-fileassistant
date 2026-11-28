@@ -1,0 +1,112 @@
+#!/bin/sh
+# luci-app-fileassistant - chunk upload receiver
+#
+# Receives one raw binary chunk per request and appends it to the session
+# file created by the LuCI backend (admin/system/fileassistant/api/upload_start).
+# The LuCI session stores a random token; the browser must present it, which
+# keeps this endpoint unusable to anyone who has not first created a session
+# through the authenticated, CSRF-protected API.
+#
+# Query: id=<session> token=<session token> offset=<expected current size>
+# Body:  raw bytes of the chunk
+#
+# Responses are always JSON: {"ok":true,"size":N} or {"error":"..."} .
+
+STATE_ROOT="/tmp/fileassistant"
+SESS_ROOT="$STATE_ROOT/sess"
+
+umask 077
+
+header() {
+	printf 'Status: %s\r\n' "$1"
+	printf 'Content-Type: application/json\r\n'
+	printf 'Cache-Control: no-store\r\n'
+	printf 'X-Content-Type-Options: nosniff\r\n'
+	printf '\r\n'
+}
+
+json_escape() {
+	printf '%s' "$1" | sed 's/\\/\\\\/g; s/"/\\"/g'
+}
+
+fail() {
+	header "${2:-400 Bad Request}"
+	printf '{"error":"%s","size":%s}\n' "$(json_escape "$1")" "${3:-0}"
+	exit 0
+}
+
+query_value() {
+	local key="$1" pair name value oldifs
+	oldifs="$IFS"
+	IFS='&'
+	for pair in $QUERY_STRING; do
+		name="${pair%%=*}"
+		value="${pair#*=}"
+		if [ "$name" = "$key" ]; then
+			IFS="$oldifs"
+			printf '%s' "$value"
+			return 0
+		fi
+	done
+	IFS="$oldifs"
+	return 1
+}
+
+file_size() {
+	wc -c < "$1" 2>/dev/null | tr -d ' '
+}
+
+[ "$REQUEST_METHOD" = "POST" ] || fail "POST required" "405 Method Not Allowed"
+
+id="$(query_value id)"
+token="$(query_value token)"
+offset="$(query_value offset)"
+
+case "$id" in
+	""|*[!A-Za-z0-9_-]*) fail "Invalid session" "400 Bad Request" ;;
+esac
+case "$token" in
+	""|*[!A-Za-z0-9]*) fail "Invalid token" "403 Forbidden" ;;
+esac
+case "$offset" in
+	""|*[!0-9]*) offset=0 ;;
+esac
+
+dir="$SESS_ROOT/$id"
+[ -d "$dir" ] || fail "Unknown session" "404 Not Found"
+saved="$(cat "$dir/token" 2>/dev/null)"
+[ -n "$saved" ] && [ "$token" = "$saved" ] || fail "Invalid token" "403 Forbidden"
+
+declared="$(cat "$dir/size" 2>/dev/null)"
+case "$declared" in
+	""|*[!0-9]*) declared=0 ;;
+esac
+
+data="$dir/data"
+[ -e "$data" ] || : > "$data"
+current="$(file_size "$data")"
+[ -n "$current" ] || current=0
+
+[ "$offset" = "$current" ] || fail "Offset mismatch" "409 Conflict" "$current"
+
+length="${CONTENT_LENGTH:-0}"
+case "$length" in
+	""|*[!0-9]*) fail "Missing chunk" "411 Length Required" ;;
+esac
+[ "$length" -gt 0 ] 2>/dev/null || fail "Empty chunk"
+
+total=$((current + length))
+if [ "$declared" -gt 0 ] 2>/dev/null && [ "$total" -gt "$declared" ] 2>/dev/null; then
+	fail "Upload exceeds declared size" "413 Payload Too Large" "$current"
+fi
+
+if ! cat >> "$data" 2>/dev/null; then
+	fail "Unable to store chunk (disk full?)" "500 Internal Server Error" "$current"
+fi
+
+new_size="$(file_size "$data")"
+[ -n "$new_size" ] || new_size="$total"
+
+header "200 OK"
+printf '{"ok":true,"size":%s}\n' "$new_size"
+exit 0

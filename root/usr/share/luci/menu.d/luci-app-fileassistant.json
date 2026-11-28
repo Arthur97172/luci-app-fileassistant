@@ -1,0 +1,13 @@
+{
+	"admin/system/fileassistant": {
+		"title": "File Assistant",
+		"order": 90,
+		"action": {
+			"type": "view",
+			"path": "fileassistant/fileassistant"
+		},
+		"depends": {
+			"acl": [ "luci-app-fileassistant" ]
+		}
+	}
+}

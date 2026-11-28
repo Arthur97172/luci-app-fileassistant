@@ -1,0 +1,624 @@
+# Chinese (Simplified) translation for luci-app-fileassistant.
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-app-fileassistant\n"
+"Report-Msgid-Bugs-To: https://github.com/Arthur97172/luci-app-fileassistant/issues\n"
+"POT-Creation-Date: 2026-11-28 00:00+0800\n"
+"PO-Revision-Date: 2026-11-28 00:00+0800\n"
+"Last-Translator: Arthur97172 <Arthur97172@users.noreply.github.com>\n"
+"Language-Team: Chinese (Simplified)\n"
+"Language: zh_Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+msgid "Your session expired. Reload the page and try again."
+msgstr "会话已过期，请刷新页面后重试。"
+
+msgid "That path is not valid."
+msgstr "路径无效。"
+
+msgid "That name is not valid."
+msgstr "名称无效。"
+
+msgid "An item with that name already exists."
+msgstr "同名项目已存在。"
+
+msgid "The item no longer exists."
+msgstr "项目已不存在。"
+
+msgid "The folder does not exist."
+msgstr "文件夹不存在。"
+
+msgid "That item is not a file."
+msgstr "该项目不是文件。"
+
+msgid "Reading failed. The file may be unreadable."
+msgstr "读取失败，文件可能无法读取。"
+
+msgid "Writing failed. Check permissions and free space."
+msgstr "写入失败，请检查权限和剩余空间。"
+
+msgid "Could not change permissions."
+msgstr "无法修改权限。"
+
+msgid "The file is too large for this action."
+msgstr "文件过大，无法执行此操作。"
+
+msgid "The file is empty."
+msgstr "文件为空。"
+
+msgid "Binary files cannot be edited as text."
+msgstr "二进制文件不能以文本方式编辑。"
+
+msgid "Upload position was out of sync."
+msgstr "上传位置不同步。"
+
+msgid "Uploaded size does not match the file size."
+msgstr "已上传的大小与文件大小不一致。"
+
+msgid "Select items from one folder at a time."
+msgstr "请一次只选择同一文件夹中的项目。"
+
+msgid "An item cannot be copied or moved inside itself."
+msgstr "不能将项目复制或移动到其自身内部。"
+
+msgid "Another installer is running. Wait for it to finish."
+msgstr "另一个安装程序正在运行，请等待其完成。"
+
+msgid "This file type is not supported."
+msgstr "不支持此文件类型。"
+
+msgid "ipk packages are not supported on this OpenWrt release."
+msgstr "此 OpenWrt 版本不支持 ipk 软件包。"
+
+msgid "apk packages are not supported on this OpenWrt release."
+msgstr "此 OpenWrt 版本不支持 apk 软件包。"
+
+msgid "opkg is not available on this system."
+msgstr "此系统没有 opkg。"
+
+msgid "apk is not available on this system."
+msgstr "此系统没有 apk。"
+
+msgid "Install curl or wget to fetch from a URL."
+msgstr "请安装 curl 或 wget 以从 URL 下载。"
+
+msgid "Enter a valid http or https URL."
+msgstr "请输入有效的 http 或 https URL。"
+
+msgid "Arguments may only contain plain text characters."
+msgstr "参数只能包含普通文本字符。"
+
+msgid "Could not create the archive."
+msgstr "无法创建压缩包。"
+
+msgid "That operation is not available here."
+msgstr "此处不支持该操作。"
+
+msgid "The request contained invalid data."
+msgstr "请求包含无效数据。"
+
+msgid "The router did not respond. Check the connection and try again."
+msgstr "路由器没有响应，请检查连接后重试。"
+
+msgid "Cancelled."
+msgstr "已取消。"
+
+msgid "File Assistant"
+msgstr "文件助手"
+
+msgid "Files and installers"
+msgstr "文件与安装器"
+
+msgid "Files"
+msgstr "文件"
+
+msgid "Install"
+msgstr "安装"
+
+msgid "Recycle bin"
+msgstr "回收站"
+
+msgid "Storage"
+msgstr "存储"
+
+msgid "About"
+msgstr "关于"
+
+msgid "Settings"
+msgstr "设置"
+
+msgid "Up one level"
+msgstr "上一级"
+
+msgid "Refresh"
+msgstr "刷新"
+
+msgid "New"
+msgstr "新建"
+
+msgid "Upload"
+msgstr "上传"
+
+msgid "Search"
+msgstr "搜索"
+
+msgid "Sort"
+msgstr "排序"
+
+msgid "View"
+msgstr "视图"
+
+msgid "Select"
+msgstr "选择"
+
+msgid "Search in this folder"
+msgstr "在此文件夹中搜索"
+
+msgid "Close"
+msgstr "关闭"
+
+msgid "Name"
+msgstr "名称"
+
+msgid "Size"
+msgstr "大小"
+
+msgid "Modified"
+msgstr "修改时间"
+
+msgid "Drop files to upload"
+msgstr "松开以上传文件"
+
+msgid "They will be saved to this folder."
+msgstr "文件将保存到此文件夹。"
+
+msgid "Install a package or script"
+msgstr "安装软件包或脚本"
+
+msgid "Reading system information…"
+msgstr "正在读取系统信息…"
+
+msgid "Drop an installer here"
+msgstr "松开以安装文件"
+
+msgid "or choose a file from this device"
+msgstr "或从本机选择文件"
+
+msgid "Choose file"
+msgstr "选择文件"
+
+msgid "Fetch from URL"
+msgstr "从 URL 获取"
+
+msgid "Fetch and run"
+msgstr "下载并运行"
+
+msgid "Arguments"
+msgstr "运行参数"
+
+msgid "optional"
+msgstr "可选"
+
+msgid "Installers run with full root privileges. Only install files you trust."
+msgstr "安装程序以 root 权限运行，请只安装你信任的文件。"
+
+msgid "Output"
+msgstr "输出"
+
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Clean"
+msgstr "清除记录"
+
+msgid "Storage usage"
+msgstr "存储使用情况"
+
+msgid "used"
+msgstr "已用"
+
+msgid "free"
+msgstr "可用"
+
+msgid "total"
+msgstr "总计"
+
+msgid "No matching files"
+msgstr "没有匹配的文件"
+
+msgid "Try a shorter name or search in another folder."
+msgstr "请尝试更短的关键词，或搜索其他文件夹。"
+
+msgid "This folder is empty"
+msgstr "此文件夹为空"
+
+msgid "Upload a file, or create a folder to get started."
+msgstr "上传文件或创建文件夹以开始使用。"
+
+msgid "Actions"
+msgstr "操作"
+
+msgid "Showing the first 5000 items only."
+msgstr "仅显示前 5000 项。"
+
+msgid "item"
+msgstr "项"
+
+msgid "items"
+msgstr "项"
+
+msgid "Select items"
+msgstr "选择项目"
+
+msgid "Select all"
+msgstr "全选"
+
+msgid "Download"
+msgstr "下载"
+
+msgid "Compress"
+msgstr "压缩"
+
+msgid "Copy"
+msgstr "复制"
+
+msgid "Move"
+msgstr "移动"
+
+msgid "Delete"
+msgstr "删除"
+
+msgid "Done"
+msgstr "完成"
+
+msgid "apk release"
+msgstr "apk 版本"
+
+msgid "opkg release"
+msgstr "opkg 版本"
+
+msgid "Unknown release"
+msgstr "未知版本"
+
+msgid "Unknown version"
+msgstr "未知版本"
+
+msgid "Accepted files:"
+msgstr "支持的文件："
+
+msgid "Results for"
+msgstr "搜索结果"
+
+msgid "in"
+msgstr "位于"
+
+msgid "Showing the first 500 results only."
+msgstr "仅显示前 500 个结果。"
+
+msgid "Create"
+msgstr "创建"
+
+msgid "New folder"
+msgstr "新建文件夹"
+
+msgid "New file"
+msgstr "新建文件"
+
+msgid "Folder name"
+msgstr "文件夹名称"
+
+msgid "File name"
+msgstr "文件名称"
+
+msgid "Folder created."
+msgstr "文件夹已创建。"
+
+msgid "File created."
+msgstr "文件已创建。"
+
+msgid "Rename"
+msgstr "重命名"
+
+msgid "New name"
+msgstr "新名称"
+
+msgid "Renamed."
+msgstr "已重命名。"
+
+msgid "to the recycle bin?"
+msgstr "移到回收站？"
+
+msgid "Deleting"
+msgstr "正在删除"
+
+msgid "Too many items for one archive. Select fewer files."
+msgstr "单个压缩包项目过多，请减少选择。"
+
+msgid "Deleted."
+msgstr "已删除。"
+
+msgid "Archive created."
+msgstr "压缩包已创建。"
+
+msgid "Extracted."
+msgstr "已解压。"
+
+msgid "The task failed."
+msgstr "任务失败。"
+
+msgid "Compressing"
+msgstr "正在压缩"
+
+msgid "Extracting"
+msgstr "正在解压"
+
+msgid "Select up to 200 items at a time."
+msgstr "一次最多选择 200 项。"
+
+msgid "The selection is too large for one download. Select fewer items."
+msgstr "所选内容过大，无法一次下载，请减少选择。"
+
+msgid "Choose destination"
+msgstr "选择目标位置"
+
+msgid "Copied."
+msgstr "已复制。"
+
+msgid "Moved."
+msgstr "已移动。"
+
+msgid "Copy to"
+msgstr "复制到"
+
+msgid "Move to"
+msgstr "移动到"
+
+msgid "Create link"
+msgstr "创建链接"
+
+msgid "Link name"
+msgstr "链接名称"
+
+msgid "link"
+msgstr "链接"
+
+msgid "Link created."
+msgstr "链接已创建。"
+
+msgid "Open"
+msgstr "打开"
+
+msgid "Preview"
+msgstr "预览"
+
+msgid "Edit"
+msgstr "编辑"
+
+msgid "Extract"
+msgstr "解压"
+
+msgid "Permissions"
+msgstr "权限"
+
+msgid "Info"
+msgstr "信息"
+
+msgid "Sort by"
+msgstr "排序方式"
+
+msgid "OK"
+msgstr "确定"
+
+msgid "Path"
+msgstr "路径"
+
+msgid "Type"
+msgstr "类型"
+
+msgid "Folder"
+msgstr "文件夹"
+
+msgid "File"
+msgstr "文件"
+
+msgid "Owner"
+msgstr "所有者"
+
+msgid "Octal mode, for example 755"
+msgstr "八进制权限，例如 755"
+
+msgid "Apply"
+msgstr "应用"
+
+msgid "Permissions updated."
+msgstr "权限已更新。"
+
+msgid "File content"
+msgstr "文件内容"
+
+msgid "Save"
+msgstr "保存"
+
+msgid "The file is too large to edit here."
+msgstr "文件过大，无法在此编辑。"
+
+msgid "Saved."
+msgstr "已保存。"
+
+msgid "PDF document"
+msgstr "PDF 文档"
+
+msgid "Open it in a new tab, or download it here."
+msgstr "可在新标签页中打开，或在此下载。"
+
+msgid "Loading…"
+msgstr "加载中…"
+
+msgid "No preview available"
+msgstr "无法预览"
+
+msgid "This file type cannot be shown in the browser."
+msgstr "浏览器无法显示此文件类型。"
+
+msgid "Use this folder"
+msgstr "使用此文件夹"
+
+msgid "No subfolders"
+msgstr "没有子文件夹"
+
+msgid "Installer started."
+msgstr "安装程序已启动。"
+
+msgid "Uploaded"
+msgstr "已上传"
+
+msgid "Failed"
+msgstr "失败"
+
+msgid "Cancelled"
+msgstr "已取消"
+
+msgid "Working…"
+msgstr "处理中…"
+
+msgid "Activity"
+msgstr "活动"
+
+msgid "Installing…"
+msgstr "正在安装…"
+
+msgid "Finished"
+msgstr "已完成"
+
+msgid "Stopped"
+msgstr "已停止"
+
+msgid "Installer stopped."
+msgstr "安装程序已停止。"
+
+msgid "Restore"
+msgstr "恢复"
+
+msgid "The recycle bin is empty."
+msgstr "回收站为空。"
+
+msgid "Deleted items appear here before they are removed for good."
+msgstr "删除的项目会先放到这里，之后才会被彻底移除。"
+
+msgid "Empty recycle bin"
+msgstr "清空回收站"
+
+msgid "Empty the recycle bin? This cannot be undone."
+msgstr "清空回收站？此操作无法撤销。"
+
+msgid "Recycle bin emptied."
+msgstr "回收站已清空。"
+
+msgid "Restored."
+msgstr "已恢复。"
+
+msgid "Delete this item permanently?"
+msgstr "永久删除此项目？"
+
+msgid "Deleted permanently."
+msgstr "已永久删除。"
+
+msgid "Current folder"
+msgstr "当前文件夹"
+
+msgid "Disks"
+msgstr "磁盘"
+
+msgid "Sleeping"
+msgstr "休眠"
+
+msgid "Active"
+msgstr "活动"
+
+msgid "Unknown"
+msgstr "未知"
+
+msgid "USB drive"
+msgstr "USB 存储"
+
+msgid "Hard disk"
+msgstr "硬盘"
+
+msgid "No hard disks or USB drives detected."
+msgstr "未检测到硬盘或 USB 存储。"
+
+msgid "eMMC health"
+msgstr "eMMC 健康度"
+
+msgid "Estimated life"
+msgstr "预计寿命"
+
+msgid "Status"
+msgstr "状态"
+
+msgid "Model"
+msgstr "型号"
+
+msgid "Serial"
+msgstr "序列号"
+
+msgid "Firmware"
+msgstr "固件"
+
+msgid "Capacity"
+msgstr "容量"
+
+msgid "File system usage"
+msgstr "文件系统使用量"
+
+msgid "Power-on hours"
+msgstr "通电时间"
+
+msgid "Power cycles"
+msgstr "通电次数"
+
+msgid "Temperature"
+msgstr "温度"
+
+msgid "SMART health"
+msgstr "SMART 健康状态"
+
+msgid "I/O errors"
+msgstr "I/O 错误"
+
+msgid "Start folder"
+msgstr "起始文件夹"
+
+msgid "Show hidden files"
+msgstr "显示隐藏文件"
+
+msgid "Open files on a single tap"
+msgstr "单击即打开文件"
+
+msgid "Default view"
+msgstr "默认视图"
+
+msgid "List"
+msgstr "列表"
+
+msgid "Grid"
+msgstr "网格"
+
+msgid "Settings saved."
+msgstr "设置已保存。"
+
+msgid "Version"
+msgstr "版本"
+
+msgid "OpenWrt release"
+msgstr "OpenWrt 版本"
+
+msgid "Package format"
+msgstr "软件包格式"
+
+msgid "This page runs as root and can read, change and delete any file on the router. Keep the administrator password safe."
+msgstr "此页面以 root 权限运行，可读取、修改和删除路由器上的任何文件。请妥善保管管理员密码。"
+
