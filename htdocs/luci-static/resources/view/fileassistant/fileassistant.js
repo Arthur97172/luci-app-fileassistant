@@ -10,21 +10,6 @@
  * unescaped user data; all dynamic markup goes through esc().
  */
 
-return view.extend({
-	render: function() {
-		var self = this;
-		var App = new FileAssistantApp();
-		this.app = App;
-		var root = App.build();
-		return root;
-	},
-
-	destroy: function() {
-		if (this.app)
-			this.app.destroy();
-	}
-});
-
 function FileAssistantApp() {
 	this.root = null;
 	this.timers = [];
@@ -2111,3 +2096,21 @@ FileAssistantApp.prototype.showAbout = function() {
 		self.dialog(_('About'), body, [{ label: _('Close'), primary: true, run: function(d) { d.close(); } }]);
 	});
 };
+
+/*
+ * Keep this block last. LuCI evaluates a view file inside a function wrapper,
+ * so a top-level return exits it; definitions below the return would never run
+ * and the view would fail at render time.
+ */
+return view.extend({
+	render: function() {
+		var App = new FileAssistantApp();
+		this.app = App;
+		return App.build();
+	},
+
+	destroy: function() {
+		if (this.app)
+			this.app.destroy();
+	}
+});
