@@ -622,3 +622,6 @@ msgstr ""
 msgid "This page runs as root and can read, change and delete any file on the router. Keep the administrator password safe."
 msgstr ""
 
+msgid "Waiting for the running installer…"
+msgstr ""
+

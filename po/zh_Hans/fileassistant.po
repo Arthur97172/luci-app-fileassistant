@@ -622,3 +622,6 @@ msgstr "软件包格式"
 msgid "This page runs as root and can read, change and delete any file on the router. Keep the administrator password safe."
 msgstr "此页面以 root 权限运行，可读取、修改和删除路由器上的任何文件。请妥善保管管理员密码。"
 
+msgid "Waiting for the running installer…"
+msgstr "等待正在运行的安装完成…"
+

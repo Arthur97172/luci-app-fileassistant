@@ -316,7 +316,7 @@ FileAssistantApp.prototype.build = function() {
 
 	var css = document.createElement('link');
 	css.rel = 'stylesheet';
-	css.href = L.resource('view/fileassistant/fileassistant.css') + '?v=2.0.0-r1';
+	css.href = L.resource('view/fileassistant/fileassistant.css') + '?v=2.1.0-r1';
 	document.head.appendChild(css);
 
 	root.innerHTML = ''
@@ -1603,7 +1603,7 @@ FileAssistantApp.prototype.uploadFile = function(file, kind) {
 	}).then(function() {
 		if (task.cancelled) return;
 		if (kind === 'install') {
-			return self.apiForm('install_run', { id: task.id }).then(function(j) {
+			return self.installRunQueued(task).then(function(j) {
 				if (j.error) { task.state = 'error'; task.message = errText(j); self.renderActivity(); throw j; }
 				task.state = 'done';
 				self.renderActivity();
@@ -1622,6 +1622,7 @@ FileAssistantApp.prototype.uploadFile = function(file, kind) {
 			self.loadDir(self.S.path, { silent: true });
 		});
 	}).catch(function(err) {
+		if (task.state === 'cancelled') return;
 		if (task.state !== 'error') {
 			task.state = 'error';
 			task.message = errText(err);
@@ -1676,6 +1677,30 @@ FileAssistantApp.prototype.pumpChunks = function(task) {
 	return next();
 };
 
+/*
+ * The backend runs one installer at a time and reports ERR_BUSY while the
+ * previous one is alive. A batch of dropped packages is uploaded and
+ * submitted back to back, so every file after the first would hit that
+ * check. Queue instead of failing: keep the uploaded session and retry
+ * until the running installer has finished.
+ */
+FileAssistantApp.prototype.installRunQueued = function(task) {
+	var self = this;
+	if (task.cancelled)
+		return Promise.reject({ code: 'ERR_CANCELLED', error: 'ERR_CANCELLED' });
+	return this.apiForm('install_run', { id: task.id }).then(function(j) {
+		if (j && (j.code === 'ERR_BUSY' || j.error === 'ERR_BUSY')) {
+			if (task.state !== 'queued') {
+				task.state = 'queued';
+				self.renderActivity();
+			}
+			return new Promise(function(resolve) { window.setTimeout(resolve, 1500); })
+				.then(function() { return self.installRunQueued(task); });
+		}
+		return j;
+	});
+};
+
 FileAssistantApp.prototype.cancelTransfer = function(task) {
 	task.cancelled = true;
 	var self = this;
@@ -1694,13 +1719,14 @@ FileAssistantApp.prototype.renderActivity = function() {
 		if (t.state === 'done') status = _('Uploaded');
 		else if (t.state === 'error') status = t.message || _('Failed');
 		else if (t.state === 'cancelled') status = _('Cancelled');
+		else if (t.state === 'queued') status = _('Waiting for the running installer…');
 		else status = fmtBytes(t.sent) + ' / ' + fmtBytes(t.size);
 		items.push({ html: '<div class="fm-activity-item">'
 			+ '<span class="fm-tile fm-tile-upload">' + icon(t.kind === 'install' ? 'package' : 'upload') + '</span>'
 			+ '<span class="fm-activity-main"><span class="fm-activity-name">' + esc(t.name) + '</span>'
 			+ '<span class="fm-bar"><span class="fm-bar-fill' + (t.state === 'error' ? ' is-error' : '') + '" style="width:' + pct + '%"></span></span>'
 			+ '<span class="fm-activity-status">' + esc(status) + '</span></span>'
-			+ ((t.state === 'uploading' || t.state === 'starting') ? '<button type="button" class="fm-iconbtn" data-cancel-transfer="' + self.S.transfers.indexOf(t) + '" aria-label="' + _('Cancel') + '">' + icon('x') + '</button>' : '')
+			+ ((t.state === 'uploading' || t.state === 'starting' || t.state === 'queued') ? '<button type="button" class="fm-iconbtn" data-cancel-transfer="' + self.S.transfers.indexOf(t) + '" aria-label="' + _('Cancel') + '">' + icon('x') + '</button>' : '')
 			+ '</div>' });
 	});
 	this.S.ztasks.forEach(function(t) {
