@@ -38,6 +38,7 @@
 	font-size: 14.5px;
 	line-height: 1.45;
 	position: relative;
+	width: 100%;
 	max-width: 1240px;
 	margin: 0 auto;
 	-webkit-text-size-adjust: 100%;
@@ -85,6 +86,15 @@
 	cursor: pointer;
 	-webkit-appearance: none;
 	appearance: none;
+}
+
+/*
+ * Argon forces every bare <button> to 40px. Components that size themselves
+ * come later at equal specificity and win; this only restores content-based
+ * height for the rest, matching Bootstrap.
+ */
+.fm-app :where(button) {
+	height: auto;
 }
 
 .fm-app a {
@@ -2176,20 +2186,31 @@
 }
 
 /* ------------------------------------------------------------------ */
-/* Argon adjustments                                                  */
+/* theme compatibility                                                */
 /* ------------------------------------------------------------------ */
 
-.fm-on-argon .fm-head,
-.fm-on-argon .fm-pane,
-.fm-on-argon .fm-selectionbar,
-.fm-on-argon .fm-activity,
-.fm-on-argon .fm-dialog,
-.fm-on-argon .fm-toast {
-	border-radius: 18px;
+/*
+ * Argon styles bare <header>, <h2> and <section> for its own chrome. Those
+ * rules leak into this view (a header ::after band, white header text and a
+ * card-like h2), so reset them to render the same as under Bootstrap.
+ */
+.fm-app .fm-head {
+	color: var(--fm-text);
 }
 
-.fm-on-argon .fm-tile {
-	border-radius: 13px;
+.fm-app .fm-head::after {
+	content: none;
+}
+
+.fm-app h2 {
+	padding: 0;
+	background: none;
+	border-radius: 0;
+	box-shadow: none;
+}
+
+.fm-app section {
+	margin-block-start: 0;
 }
 
 /* ------------------------------------------------------------------ */
